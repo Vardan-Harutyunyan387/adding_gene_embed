@@ -1,0 +1,33 @@
+---
+description: "ML experiment workflow: YAML configs, modular pipelines, MLflow logging."
+globs: ["**/*.py", "configs/**"]
+alwaysApply: false
+---
+
+# ML experiment workflow
+
+## Configuration
+
+- Use YAML under `configs/` for datasets, tasks, transforms, and models.
+- Keep experiment definitions reproducible: pin random seeds, log full config to MLflow.
+
+## Pipelines
+
+- Separate data loading, feature engineering, model training, and evaluation.
+- Dataset transforms (normalization) vs model transforms (scaling, PCA) are distinct layers.
+- Modality-aware transform catalogs: qPCR transforms differ from bulk RNA-seq.
+
+## Experiment tracking
+
+- Log parameters, metrics, and artifacts with MLflow.
+- Maintain comprehensive experiment logs including library versions and CV scheme.
+
+## Package management
+
+- Use `uv` (not Poetry/Rye) for dependencies.
+- Python 3.12+.
+
+## Documentation
+
+- Update `docs/REPO_SUMMARY.md` when adding new CLI commands or datasets.
+- Append to `docs/PROGRESS.md` after each logical unit of work.

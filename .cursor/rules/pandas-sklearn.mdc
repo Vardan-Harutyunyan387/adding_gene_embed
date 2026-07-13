@@ -1,0 +1,31 @@
+---
+description: "Pandas and scikit-learn data handling for omics classification."
+globs: **/*.py
+alwaysApply: false
+---
+
+# Pandas and scikit-learn guidelines
+
+## Data handling
+
+- Use pandas for sample metadata and expression matrices.
+- Validate data types and ranges at pipeline entry.
+- Handle missing values explicitly; document imputation strategy.
+- Use categorical dtypes for low-cardinality label columns.
+
+## Preprocessing
+
+- Prefer vectorized operations over Python loops.
+- Fit scalers, imputers, PCA, and NMF inside sklearn `Pipeline` within CV folds.
+- Use `loc`/`iloc` for explicit selection; method chaining where readable.
+
+## Modeling
+
+- Use scikit-learn for classical ML; xgboost/lightgbm for tree ensembles.
+- Choose metrics appropriate to task: ROC-AUC, balanced accuracy, F1 macro for multiclass.
+- Use `class_weight='balanced'` for imbalanced clinical endpoints when supported.
+
+## Reproducibility
+
+- Set `random_state` consistently across CV, models, and Optuna samplers.
+- Document data sources and filtering in dataset cards and PROGRESS log.

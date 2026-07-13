@@ -10,3 +10,11 @@ Linear record of completed work. Newest entry at the bottom.
 - Added `README.md`, `docs/REPO_SUMMARY.md`, and smoke test
 - Files: `pyproject.toml`, `.python-version`, `.gitignore`, `src/`, `configs/`, `tests/`, `docs/`
 - Verify: `uv pip install -e ".[dev]"` then `uv run pytest` and `uv run ruff check src tests`
+
+## 2026-07-14 — Cursor rules (todo: cursor-rules, Phase 2)
+
+- Added adapted rules from awesome-cursorrules under `.cursor/rules/`
+- `commit-and-docs.mdc` set to `alwaysApply: true` (PROGRESS + REPO_SUMMARY before every commit)
+- Also added: `omics-classification.mdc`, `automl-hpo.mdc`, `python-best-practices.mdc`, `ml-workflow.mdc`, `pandas-sklearn.mdc`
+- Files: `.cursor/rules/*.mdc`, `docs/REPO_SUMMARY.md`
+- Verify: rules visible in Cursor; `docs/REPO_SUMMARY.md` lists `.cursor/rules/`

@@ -1,0 +1,30 @@
+---
+description: "Python best practices: typing, docstrings, pytest, ruff, uv."
+globs: **/*.py
+alwaysApply: false
+---
+
+# Python best practices
+
+## Project structure
+
+- Source in `src/omics_clf/`, tests in `tests/`, configs in `configs/`.
+- Modular design; single responsibility per module.
+
+## Code style
+
+- Type annotations on all functions and classes; explicit return types.
+- Google-style docstrings (PEP 257) on public functions and classes.
+- Follow PEP 8; format and lint with `ruff`.
+- Dependency management via `uv` and `.venv`.
+
+## Testing
+
+- Use pytest only (not unittest).
+- All tests under `tests/` with type annotations and docstrings.
+- Aim for meaningful coverage of data pipelines and leakage guards.
+
+## Before committing
+
+- Run `uv run pytest` and `uv run ruff check src tests`.
+- Update `docs/PROGRESS.md` and `docs/REPO_SUMMARY.md` per `commit-and-docs.mdc`.

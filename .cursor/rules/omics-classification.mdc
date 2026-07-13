@@ -1,0 +1,35 @@
+---
+description: "Omics classification project conventions: leak-free CV, MLflow, modular pipelines."
+globs: **/*
+alwaysApply: false
+---
+
+# Omics classification conventions
+
+## Architecture
+
+- Separate concerns: `data/` (fetch/prepare), `registry/` (dataset specs), `transforms/`, `models/`, `tuning/`, `evaluation/`.
+- Use YAML configs under `configs/` for datasets, tasks, transforms, and models.
+- Entry scripts live in `scripts/`; library code in `src/omics_clf/`.
+
+## Leak-free modeling
+
+- Fit all data-dependent transforms only on training folds (inside sklearn `Pipeline` or nested CV).
+- Use `GroupKFold` / `StratifiedGroupKFold` when samples are paired (e.g. pre/post per patient).
+- Apply task sample filters (e.g. `timepoint == pre`) before splitting.
+- Never tune hyperparameters on the test set.
+
+## Experiment tracking
+
+- Log every run to MLflow: params, metrics, config snapshots, and artifacts.
+- Use consistent run naming: `{geo_id}/{task}/{transform}/{model}`.
+
+## Code quality
+
+- Type hints and Google-style docstrings on all public functions and classes.
+- Use `uv` for dependency management and `.venv` for the virtual environment.
+- Run `ruff check` and `pytest` before committing.
+
+## Documentation
+
+- Follow `commit-and-docs.mdc`: update `docs/PROGRESS.md` and `docs/REPO_SUMMARY.md` before each commit.

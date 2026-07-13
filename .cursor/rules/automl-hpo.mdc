@@ -1,0 +1,43 @@
+---
+description: "AutoML and hyperparameter optimization with Optuna, nested CV, and MLflow."
+globs: ["**/*.py", "**/*.ipynb", "pyproject.toml", "configs/**"]
+alwaysApply: false
+---
+
+# AutoML and hyperparameter optimization
+
+## Scope
+
+- Use AutoML to accelerate model exploration, not to bypass validation design or explainability.
+- Start with a simple baseline before launching a search.
+- Keep training, evaluation, feature generation, and search configuration separate.
+- Record datasets, splits, metrics, random seeds, and search spaces for every run.
+
+## Experiment design
+
+- Define the target metric before selecting tooling.
+- Use nested validation or a final untouched test split for model selection claims.
+- Prevent leakage by fitting preprocessing only on training folds.
+- Include simple baselines (linear models, random forests).
+- Use early stopping and resource limits for expensive searches.
+- Prefer structured search spaces with domain-informed ranges.
+
+## Tooling
+
+- Use Optuna for custom training loops, pruning, and scheduler control.
+- Store run metadata in MLflow.
+- Use `uv` for reproducible environments.
+
+## Search spaces
+
+- Keep search spaces explicit in `configs/models/`.
+- Use log-scale sampling for `C`, learning rates, and regularization.
+- Constrain model complexity to avoid unrealistic training time.
+- Include preprocessing choices only when they can be applied without leakage.
+- Do not tune on the test set.
+
+## Reporting
+
+- Report selected model, metric, variance across folds, validation scheme.
+- Include best parameters and search budget.
+- Compare against at least one baseline.

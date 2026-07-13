@@ -1,0 +1,30 @@
+---
+description: "Enforce linear documentation and pre-commit repo summary updates."
+globs: **/*
+alwaysApply: true
+---
+
+# Commit and documentation workflow
+
+Before every git commit that includes code, config, or test changes:
+
+1. Append a dated entry to `docs/PROGRESS.md` (newest at bottom).
+2. Update `docs/REPO_SUMMARY.md` so it reflects the current repo state.
+3. Commit with a conventional message (`feat:`, `chore:`, `docs:`, etc.).
+
+## PROGRESS.md entry format
+
+- Date and short title with todo id when applicable.
+- Bullet list: what was done, files touched, how to verify.
+
+## REPO_SUMMARY.md rules
+
+- Keep compact (~40–80 lines): purpose, status, layout, datasets table, run commands.
+- Single source of truth for "what exists now"; remove stale information.
+- Update the **Status** line on every commit.
+
+## General
+
+- `PROGRESS.md` is append-only; do not rewrite past entries.
+- Never commit code changes without updating both docs files.
+- One logical unit per commit (do not batch unrelated work).

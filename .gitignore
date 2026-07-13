@@ -9,9 +9,7 @@ build/
 .coverage
 htmlcov/
 mlruns/
-data/*
-!data/datasets/
-data/datasets/*
+data/datasets/**/*
 !data/datasets/.gitkeep
 *.parquet
 .DS_Store
