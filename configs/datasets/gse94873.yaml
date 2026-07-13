@@ -12,7 +12,7 @@ allowed_transforms:
   - zscore
   - pca
   - nmf
-fetch_status: planned
+fetch_status: ready
 notes: >
   RT-qPCR panel of 169 genes; delta-CT vs 18S. 360 patients with pre and
   30-day post samples. Not bulk RNA-seq — TMM/TPM/VST do not apply.
