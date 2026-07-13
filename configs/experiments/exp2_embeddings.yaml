@@ -1,0 +1,6 @@
+experiment: exp2_embeddings
+description: Transcript embedding integration experiment (stub)
+status: planned
+transforms:
+  - embedding_concat
+models: []

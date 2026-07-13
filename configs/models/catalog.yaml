@@ -1,0 +1,86 @@
+elastic_net:
+  min_samples: 0
+  requires_scaling: true
+  params:
+    C:
+      type: loguniform
+      low: 1.0e-5
+      high: 1.0e5
+    l1_ratio:
+      type: uniform
+      low: 0.0
+      high: 1.0
+svm:
+  min_samples: 0
+  requires_scaling: true
+  params:
+    C:
+      type: loguniform
+      low: 1.0e-5
+      high: 1.0e5
+    kernel:
+      type: categorical
+      choices: [linear, rbf]
+    gamma:
+      type: loguniform
+      low: 1.0e-5
+      high: 1.0e1
+naive_bayes:
+  min_samples: 0
+  requires_scaling: false
+  params: {}
+random_forest:
+  min_samples: 200
+  requires_scaling: false
+  params:
+    n_estimators:
+      type: int
+      low: 100
+      high: 2000
+    max_depth:
+      type: int
+      low: 2
+      high: 15
+    max_features:
+      type: categorical
+      choices: [sqrt, log2]
+xgboost:
+  min_samples: 200
+  requires_scaling: false
+  params:
+    n_estimators:
+      type: int
+      low: 100
+      high: 2000
+    max_depth:
+      type: int
+      low: 2
+      high: 15
+    learning_rate:
+      type: loguniform
+      low: 1.0e-3
+      high: 0.3
+    subsample:
+      type: uniform
+      low: 0.5
+      high: 1.0
+lightgbm:
+  min_samples: 200
+  requires_scaling: false
+  params:
+    n_estimators:
+      type: int
+      low: 100
+      high: 2000
+    max_depth:
+      type: int
+      low: 2
+      high: 15
+    learning_rate:
+      type: loguniform
+      low: 1.0e-3
+      high: 0.3
+    subsample:
+      type: uniform
+      low: 0.5
+      high: 1.0

@@ -1,0 +1,11 @@
+task_id: response
+geo_id: GSE94873
+label_column: immunotherapy_response
+task_type: binary
+description: RECIST responder vs non-responder (pre-treatment blood)
+sample_filters:
+  - column: timepoint
+    value: pre
+group_column: patient_id
+drop_na_labels: true
+metric_primary: roc_auc

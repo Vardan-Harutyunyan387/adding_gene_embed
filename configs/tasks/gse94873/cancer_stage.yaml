@@ -1,0 +1,11 @@
+task_id: cancer_stage
+geo_id: GSE94873
+label_column: cancer_stage
+task_type: multiclass
+description: Melanoma cancer stage at baseline (pre-treatment)
+sample_filters:
+  - column: timepoint
+    value: pre
+group_column: patient_id
+drop_na_labels: true
+metric_primary: balanced_accuracy

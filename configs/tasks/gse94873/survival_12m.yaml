@@ -1,0 +1,11 @@
+task_id: survival_12m
+geo_id: GSE94873
+label_column: survival_12m
+task_type: binary
+description: One-year survival (alive vs dead, pre-treatment blood)
+sample_filters:
+  - column: timepoint
+    value: pre
+group_column: patient_id
+drop_na_labels: true
+metric_primary: roc_auc

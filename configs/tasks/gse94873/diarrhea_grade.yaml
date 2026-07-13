@@ -1,0 +1,11 @@
+task_id: diarrhea_grade
+geo_id: GSE94873
+label_column: worst_diarrhea_grade
+task_type: ordinal
+description: Worst diarrhea grade as immune toxicity proxy (pre-treatment)
+sample_filters:
+  - column: timepoint
+    value: pre
+group_column: patient_id
+drop_na_labels: true
+metric_primary: balanced_accuracy
