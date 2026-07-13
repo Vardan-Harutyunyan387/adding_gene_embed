@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 from typing import Any, Literal
 
@@ -10,7 +10,7 @@ import yaml
 from pydantic import BaseModel, Field
 
 
-class Modality(str, Enum):
+class Modality(StrEnum):
     """Supported omics data modalities."""
 
     BULK_RNASEQ = "bulk_rnaseq"

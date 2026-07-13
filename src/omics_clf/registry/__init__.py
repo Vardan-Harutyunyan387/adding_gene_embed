@@ -6,11 +6,11 @@ from omics_clf.registry.dataset_spec import (
     Modality,
     SampleFilter,
     TaskSpec,
+    list_dataset_configs,
     load_all_dataset_specs,
     load_dataset_spec,
     load_task_spec,
     load_yaml,
-    list_dataset_configs,
 )
 
 __all__ = [
