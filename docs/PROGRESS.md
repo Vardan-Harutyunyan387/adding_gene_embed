@@ -18,3 +18,10 @@ Linear record of completed work. Newest entry at the bottom.
 - Also added: `omics-classification.mdc`, `automl-hpo.mdc`, `python-best-practices.mdc`, `ml-workflow.mdc`, `pandas-sklearn.mdc`
 - Files: `.cursor/rules/*.mdc`, `docs/REPO_SUMMARY.md`
 - Verify: rules visible in Cursor; `docs/REPO_SUMMARY.md` lists `.cursor/rules/`
+
+## 2026-07-14 — Dataset registry (todo: registry, Phase 4)
+
+- Implemented `DatasetSpec`, `LabelSpec`, `TaskSpec`, and `Modality` in `src/omics_clf/registry/`
+- Added YAML configs for GSE94873, GSE145281, GSE188737, GSE78220, GSE91061
+- Files: `src/omics_clf/registry/`, `configs/datasets/*.yaml`, `tests/test_registry.py`
+- Verify: `uv run pytest tests/test_registry.py`

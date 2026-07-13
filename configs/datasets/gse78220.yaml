@@ -1,0 +1,35 @@
+geo_id: GSE78220
+modality: bulk_rnaseq
+tissue: melanoma_tumor_biopsy
+n_samples: 28
+n_patients: 27
+patient_id_column: patient_id
+expression_unit: counts
+allowed_transforms:
+  - raw_counts
+  - median_of_ratios
+  - tmm
+  - tpm
+  - vst
+  - log1p
+  - log2
+  - pca
+  - nmf
+fetch_status: planned
+notes: Pre-treatment melanoma tumor biopsies under anti-PD-1 therapy.
+label_columns:
+  anti_pd1_response:
+    column: anti_pd1_response
+    task_type: multiclass
+    description: RECIST response to anti-PD-1
+    classes:
+      - Progressive Disease
+      - Partial Response
+      - Complete Response
+  vital_status:
+    column: vital_status
+    task_type: binary
+    description: Alive vs dead
+    classes:
+      - Alive
+      - Dead

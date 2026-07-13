@@ -1,13 +1,11 @@
 # omics-clf — repo summary
 
 **Purpose:** Leak-free multi-dataset omics classification (Optuna + MLflow).  
-**Python:** 3.12 | **Package manager:** uv | **Status:** Phases 1–3 complete — scaffold + Cursor rules
+**Python:** 3.12 | **Package manager:** uv | **Status:** Registry complete — fetch pipeline next
 
 ## Layout
 
-- `src/omics_clf/` — Python library (empty package stubs)
-- `.cursor/rules/` — project Cursor rules (commit-and-docs, omics-classification, automl, python, ml-workflow, pandas-sklearn)
-  - `registry/` — dataset/task definitions (not implemented)
+- `src/omics_clf/registry/` — `DatasetSpec`, `TaskSpec`, YAML loaders (done)
   - `data/` — GEO fetch and prepare (not implemented)
   - `transforms/` — modality-aware preprocessing (not implemented)
   - `models/` — classifier factory (not implemented)

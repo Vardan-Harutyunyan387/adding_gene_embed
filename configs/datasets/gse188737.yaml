@@ -1,0 +1,13 @@
+geo_id: GSE188737
+modality: scrna_seq
+tissue: head_neck_tumor
+n_samples: 24
+n_patients: 12
+patient_id_column: patient_id
+expression_unit: counts
+allowed_transforms: []
+fetch_status: planned
+notes: >
+  scRNA-seq of cancer and CD8+ cells; exploratory stub only in v1.
+  Separate single-cell pipeline branch planned for later.
+label_columns: {}

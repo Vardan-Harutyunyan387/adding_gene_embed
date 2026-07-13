@@ -1,0 +1,30 @@
+geo_id: GSE145281
+modality: bulk_rnaseq
+tissue: pbmc_blood_tumor_mix
+n_samples: 18
+n_patients: 14
+patient_id_column: patient
+expression_unit: counts
+allowed_transforms:
+  - raw_counts
+  - median_of_ratios
+  - tmm
+  - tpm
+  - vst
+  - log1p
+  - log2
+  - pca
+  - nmf
+fetch_status: planned
+notes: >
+  Bladder cancer atezolizumab; mix of PBMC, blood, and tumor samples.
+  Only 10 blood/PBMC samples suitable for blood-based response modeling.
+label_columns:
+  response:
+    column: response
+    task_type: binary
+    description: Responder vs non-responder to atezolizumab
+    classes:
+      - Responder
+      - Nonresponder
+    drop_na: true

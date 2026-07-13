@@ -1,0 +1,43 @@
+geo_id: GSE94873
+modality: rt_qpcr
+tissue: whole_blood
+n_samples: 720
+n_patients: 360
+patient_id_column: patient_id
+expression_unit: delta_ct
+allowed_transforms:
+  - delta_ct
+  - neg_delta_ct
+  - log2_expr
+  - zscore
+  - pca
+  - nmf
+fetch_status: planned
+notes: >
+  RT-qPCR panel of 169 genes; delta-CT vs 18S. 360 patients with pre and
+  30-day post samples. Not bulk RNA-seq — TMM/TPM/VST do not apply.
+label_columns:
+  immunotherapy_response:
+    column: immunotherapy_response
+    task_type: binary
+    description: RECIST responder (1) vs non-responder (0)
+    positive_class: 1
+  survival_12m:
+    column: survival_12m
+    task_type: binary
+    description: Alive (1) vs dead (0) at 12 months
+    positive_class: 1
+  cancer_stage:
+    column: cancer_stage
+    task_type: multiclass
+    description: Melanoma stage at baseline
+    classes:
+      - IIIC
+      - IV M1A
+      - IV M1B
+      - IV M1C
+  diarrhea_grade:
+    column: worst_diarrhea_grade
+    task_type: ordinal
+    description: Worst diarrhea grade (immune toxicity proxy)
+    drop_na: true

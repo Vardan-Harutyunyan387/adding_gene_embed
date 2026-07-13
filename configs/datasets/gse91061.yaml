@@ -1,0 +1,38 @@
+geo_id: GSE91061
+modality: bulk_rnaseq
+tissue: melanoma_tumor
+n_samples: 109
+n_patients: null
+patient_id_column: sample_id
+expression_unit: counts
+allowed_transforms:
+  - raw_counts
+  - median_of_ratios
+  - tmm
+  - tpm
+  - vst
+  - log1p
+  - log2
+  - pca
+  - nmf
+fetch_status: planned
+notes: >
+  Melanoma checkpoint blockade RNA-seq. Use visit=Pre for predictive tasks
+  to avoid pre/on-treatment leakage.
+label_columns:
+  response:
+    column: response
+    task_type: multiclass
+    description: Best overall response
+    classes:
+      - PD
+      - SD
+      - PRCR
+      - UNK
+  visit:
+    column: visit
+    task_type: binary
+    description: Pre vs on-treatment sample
+    classes:
+      - "Pre"
+      - "On"
