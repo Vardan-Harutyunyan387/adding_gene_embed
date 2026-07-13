@@ -9,6 +9,7 @@ build/
 .coverage
 htmlcov/
 mlruns/
+mlflow.db
 data/datasets/**/*
 !data/datasets/.gitkeep
 *.parquet
